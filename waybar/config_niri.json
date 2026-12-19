@@ -1,0 +1,112 @@
+[
+  {
+    "height": 24,
+    "position": "top",
+    "layer": "top",
+
+    "modules-left": [
+      "niri/workspaces"
+    ],
+
+    "modules-center": [
+      "niri/window"
+    ],
+
+    "modules-right": [
+      "niri/language",
+      "custom/weather",
+      "pulseaudio",
+      "battery",
+      "clock",
+      "tray"
+    ],
+
+    "niri/workspaces": {
+      "format": "{icon}",
+      "format-icons": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": "",
+        "9": "",
+        "magic": ""
+      },
+      "persistent-workspaces": {
+        "*": 9
+      },
+      "show-special": true,
+      "special-visible-only": true
+    },
+
+    "niri/language": {
+      "format-en": "EN",
+      "format-ru": "RU",
+      "min-length": 2
+    },
+
+    "custom/weather": {
+        "class": "weather",
+        "exec": "python3 ~/.config/waybar/weather-openmeteo.py",
+        "format": "{}",
+        "interval": 300,
+        "return-type": "json",
+        "tooltip": true,
+        "escape": false,
+        "signal": 8,
+        "exec-on-event": false,
+        "on-click": "python3 ~/.config/waybar/weather-openmeteo.py --click",
+        "on-click-right": "python3 ~/.config/waybar/weather-openmeteo.py --configure"
+    },
+
+    "pulseaudio": {
+      "format": "{icon} {volume}%",
+      "format-bluetooth": "{icon} {volume}% ",
+      "format-icons": {
+        "default": [
+          "",
+          ""
+        ],
+        "car": "",
+        "handsfree": "",
+        "headphones": "",
+        "headset": "",
+        "phone": "",
+        "portable": ""
+      },
+      "format-muted": "",
+      "on-click": "pavucontrol"
+    },
+
+    "battery": {
+      "format": "{icon} {capacity}%",
+      "format-alt": "{time} {icon}",
+      "format-charging": " {capacity}%",
+      "format-icons": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "states": {
+        "critical": 1,
+        "warning": 30
+      }
+    },
+
+    "clock": {
+      "format": "{:%d.%m.%Y - %H:%M}",
+      "format-alt": "{:%A, %B %d at %R}"
+    },
+
+    "tray": {
+      "icon-size": 14,
+      "spacing": 1
+    }
+  }
+]
+

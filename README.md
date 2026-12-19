@@ -1,78 +1,63 @@
 # dotfiles
 
-Мои конфигурационные файлы для Linux-десктопа.
+Конфигурация рабочего окружения niri для Wayland-десктопа.
 
 ## Содержимое
 
-- `niri/config.kdl` — конфигурация тайлового Wayland-компоситора [niri](https://github.com/niri-wm/niri):
-  ввод и раскладка (`us,ru`, переключение `Win+Space`), бинды, правила окон,
-  анимации, автозапуск. Проверено на niri 26.04.
+- `niri/config.kdl` — конфигурация [niri](https://github.com/niri-wm/niri):
+  раскладка `us,ru`, бинды, правила окон, анимации, автозапуск
+- `waybar/config_niri.json`, `waybar/style.css` — панель Waybar
+- `waybar/weather-openmeteo.py` — модуль погоды через Open-Meteo
 
 ## Требования
 
-- niri 26.04+ (`niri --version`), сессия Wayland
-- Утилиты из автозапуска/биндов (нужны только те, что вы реально используете):
-  `alacritty`, `fuzzel`, `swaylock`, `swaync`, `waybar`, `brightnessctl`,
-  `playerctl`, `wireplumber` (`wpctl`), `wl-clipboard` (`wl-paste`),
-  `cliphist`, `swww`, `xwayland-satellite`, `gnome-keyring`
-- Для `waybar` нужен отдельный файл `~/.config/waybar/config_niri.json` —
-  он в этот репозиторий не входит
-- Обложка `~/Pictures/wp.png` для `swww img` (если файла нет — уберите строку
-  из автозапуска)
-- Строка `output "VGA-1" { ... }` в начале `config.kdl` — под конкретный
-  монитор; на другой машине её нужно убрать или заменить под своё железо
+- niri 26.04+
+- Для панели и погоды: `waybar`, `python3`, `fuzzel`, шрифты
+  `JetBrainsMono Nerd Font` и `Font Awesome 7 Free`
+- Утилиты для автозапуска и биндов: `alacritty`, `swaylock`, `swaync`,
+  `brightnessctl`, `playerctl`, `wireplumber`, `wl-clipboard`, `cliphist`,
+  `swww`, `xwayland-satellite`, `gnome-keyring`
 
 ## Установка
 
 ```sh
 git clone https://github.com/kosar33/dotfiles.git ~/dotfiles
-mkdir -p ~/.config/niri
+mkdir -p ~/.config/niri ~/.config/waybar
 ln -sf ~/dotfiles/niri/config.kdl ~/.config/niri/config.kdl
-```
-
-Проверка синтаксиса:
-
-```sh
+ln -sf ~/dotfiles/waybar/config_niri.json ~/.config/waybar/config_niri.json
+ln -sf ~/dotfiles/waybar/style.css ~/.config/waybar/style.css
+ln -sf ~/dotfiles/waybar/weather-openmeteo.py ~/.config/waybar/weather-openmeteo.py
 niri validate
 ```
 
-Должно вывести `config is valid`.
+## Применение
 
-## Как применить
-
-Niri перечитывает конфиг автоматически при сохранении файла. Вручную
-перезагрузить его можно так:
+Niri перечитывает конфигурацию при сохранении файла. Перезагрузить вручную:
 
 ```sh
 niri msg action load-config-file
 ```
 
-Часть изменений (например, `prefer-no-csd` или переменные окружения)
-применяется только к заново запущенным приложениям, а некоторые — после
-перезапуска сессии: выйти из niri (`Super+Shift+E`) и войти снова.
+Waybar перезапустить:
 
-## Подсказка по горячим клавишам (hotkey overlay)
+```sh
+pkill waybar; waybar -c ~/.config/waybar/config_niri.json &
+```
 
-- Открыть/показать: `Super+Shift+/` (в конфиге `Mod+Shift+Slash`, где
-  `Mod` = `Super` = клавиша Windows).
+## Подсказка по горячим клавишам
+
+- Открыть: `Super+Shift+/` (`Mod+Shift+Slash`, `Mod` = `Super`)
 - Из терминала: `niri msg action show-hotkey-overlay`
-- Закрывается любым нажатием клавиши, кликом мыши или прокруткой.
-- Автопоказ при старте отключён опцией `hotkey-overlay { skip-at-startup }`.
+- Закрывается любым нажатием клавиши, кликом мыши или прокруткой
 
-Содержимое подсказки:
+Подписи задаются свойством `hotkey-overlay-title="..."` на биндах в
+`niri/config.kdl`; `hotkey-overlay-title=null` скрывает действие из подсказки.
 
-- Подписи на русском задаются свойством `hotkey-overlay-title="..."` на бинде
-  в `config.kdl`, например:
-  `Mod+Q hotkey-overlay-title="Закрыть окно" { close-window; }`
-- `hotkey-overlay-title=null` скрывает действие из подсказки.
-- `hotkey-overlay { hide-not-bound }` скрывает действия, не привязанные
-  ни к одной клавише.
+## Погода
 
-В niri 26.04 подсказка рисуется в один столбец; поддержки двух столбцов
-нет. Чтобы список помещался по высоте на одном мониторе 1280x1024, в
-`config.kdl` скрыты 8 мониторных биндов (`focus-monitor-*`,
-`move-column-to-monitor-*`, `hotkey-overlay-title=null`). При подключении
-второго монитора можно вернуть им подписи вместо `null`.
-
-Отдельный файл `hotkey-overlay.kdl` niri не читает — на подсказку он не
-влияет (из репозитория он убран).
+Модуль Waybar `custom/weather` получает текущую погоду с Open-Meteo. Город
+в репозитории не задан: при первом запуске отображается `Город`, нажмите по
+нему (или ПКМ), введите название города и выберите вариант из `fuzzel`.
+Координаты сохраняются локально в `~/.config/waybar/open-meteo-location.json`
+с правами 600. Данные обновляются каждые 5 минут, при отсутствии сети
+показываются сохранённые данные. Требуется доступ в интернет.
