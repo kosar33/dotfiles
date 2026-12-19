@@ -12,7 +12,7 @@
 ## Требования
 
 - niri 26.04+
-- Для панели и погоды: `waybar`, `python3`, `fuzzel`, шрифты
+- Для панели и погоды: `waybar` (с поддержкой Niri), `python3`, `fuzzel`, шрифты
   `JetBrainsMono Nerd Font` и `Font Awesome 7 Free`
 - Утилиты для автозапуска и биндов: `alacritty`, `swaylock`, `swaync`,
   `brightnessctl`, `playerctl`, `wireplumber`, `wl-clipboard`, `cliphist`,

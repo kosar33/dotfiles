@@ -1,5 +1,5 @@
 output "VGA-1" {
-    mode "1280x10242"
+    mode "1280x1024"
 }
 
 // Input device configuration.
@@ -120,7 +120,7 @@ layout {
 }
 
 spawn-at-startup "swww-daemon"
-spawn-sh-at-startup "swww img ~/Pictures/wp.png"
+spawn-sh-at-startup "[ -f ~/Pictures/wp.png ] && swww img ~/Pictures/wp.png || true"
 spawn-at-startup "xwayland-satellite"
 spawn-sh-at-startup "waybar -c ~/.config/waybar/config_niri.json"
 spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
