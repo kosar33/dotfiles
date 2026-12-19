@@ -356,19 +356,22 @@ binds {
   Mod+Ctrl+Home hotkey-overlay-title="Колонку в начало" { move-column-to-first; }
   Mod+Ctrl+End  hotkey-overlay-title="Колонку в конец" { move-column-to-last; }
 
-  Mod+Ctrl+Left  hotkey-overlay-title="Монитор слева" { focus-monitor-left; }
-  Mod+Ctrl+Down  hotkey-overlay-title="Монитор снизу" { focus-monitor-down; }
-  Mod+Ctrl+Up    hotkey-overlay-title="Монитор сверху" { focus-monitor-up; }
-  Mod+Ctrl+Right hotkey-overlay-title="Монитор справа" { focus-monitor-right; }
+  // Мониторные бинды скрыты из оверлея (hotkey-overlay-title=null):
+  // на одном 1280x1024 с ними список не помещается по высоте.
+  // Монитор появится — верни подписи вместо null.
+  Mod+Ctrl+Left  hotkey-overlay-title=null { focus-monitor-left; }
+  Mod+Ctrl+Down  hotkey-overlay-title=null { focus-monitor-down; }
+  Mod+Ctrl+Up    hotkey-overlay-title=null { focus-monitor-up; }
+  Mod+Ctrl+Right hotkey-overlay-title=null { focus-monitor-right; }
 
-  Mod+Shift+Ctrl+Left  hotkey-overlay-title="На монитор слева" { move-column-to-monitor-left; }
-  Mod+Shift+Ctrl+Down  hotkey-overlay-title="На монитор снизу" { move-column-to-monitor-down; }
-  Mod+Shift+Ctrl+Up    hotkey-overlay-title="На монитор сверху" { move-column-to-monitor-up; }
-  Mod+Shift+Ctrl+Right hotkey-overlay-title="На монитор справа" { move-column-to-monitor-right; }
-  Mod+Shift+Ctrl+H     hotkey-overlay-title="На монитор слева" { move-column-to-monitor-left; }
-  Mod+Shift+Ctrl+J     hotkey-overlay-title="На монитор снизу" { move-column-to-monitor-down; }
-  Mod+Shift+Ctrl+K     hotkey-overlay-title="На монитор сверху" { move-column-to-monitor-up; }
-  Mod+Shift+Ctrl+L     hotkey-overlay-title="На монитор справа" { move-column-to-monitor-right; }
+  Mod+Shift+Ctrl+Left  hotkey-overlay-title=null { move-column-to-monitor-left; }
+  Mod+Shift+Ctrl+Down  hotkey-overlay-title=null { move-column-to-monitor-down; }
+  Mod+Shift+Ctrl+Up    hotkey-overlay-title=null { move-column-to-monitor-up; }
+  Mod+Shift+Ctrl+Right hotkey-overlay-title=null { move-column-to-monitor-right; }
+  Mod+Shift+Ctrl+H     hotkey-overlay-title=null { move-column-to-monitor-left; }
+  Mod+Shift+Ctrl+J     hotkey-overlay-title=null { move-column-to-monitor-down; }
+  Mod+Shift+Ctrl+K     hotkey-overlay-title=null { move-column-to-monitor-up; }
+  Mod+Shift+Ctrl+L     hotkey-overlay-title=null { move-column-to-monitor-right; }
 
   // Alternatively, there are commands to move just a single window:
   // Mod+Shift+Ctrl+Left  { move-window-to-monitor-left; }
