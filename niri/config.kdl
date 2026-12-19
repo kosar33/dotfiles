@@ -1,0 +1,536 @@
+output "VGA-1" {
+    mode "1280x10242"
+}
+
+// Input device configuration.
+input {
+  keyboard {
+    xkb {
+      layout "us,ru"
+      options "grp:win_space_toggle"
+    }
+    // Enables numlock on startup
+    // numlock
+  }
+
+  touchpad {
+    tap
+    accel-speed 0.1
+    accel-profile "adaptive"
+  }
+
+  // default
+  mouse {
+    // off
+    // natural-scroll
+    // accel-speed 0.2
+    // accel-profile "flat"
+   // scroll-method "no-scroll"
+  }
+
+  // I don't have a thinkpad :/
+  trackpoint {
+    // off
+    // natural-scroll
+    // accel-speed 0.2
+    // accel-profile "flat"
+    // scroll-method "on-button-down"
+    // scroll-button 273
+    // scroll-button-lock
+    // middle-emulation
+  }
+
+  // Uncomment this to make the mouse warp to the center of newly focused windows.
+  // warp-mouse-to-focus
+
+  // Focus windows and outputs automatically when moving the mouse into them.
+  // Setting max-scroll-amount="0%" makes it work only on windows already fully on screen.
+  focus-follows-mouse max-scroll-amount="0%"
+}
+
+
+// Settings that influence how windows are positioned and sized.
+// Find more information on the wiki:
+// https://yalter.github.io/niri/Configuration:-Layout
+layout {
+  gaps 16
+
+  // When to center a column when changing focus, options are:
+  // - "never", default behavior, focusing an off-screen column will keep at the left
+  //   or right edge of the screen.
+  // - "always", the focused column will always be centered.
+  // - "on-overflow", focusing a column will center it if it doesn't fit
+  //   together with the previously focused column.
+  center-focused-column "never"
+
+  // You can customize the widths that "switch-preset-column-width" (Mod+R) toggles between.
+  preset-column-widths {
+    // Proportion sets the width as a fraction of the output width, taking gaps into account.
+    // For example, you can perfectly fit four windows sized "proportion 0.25" on an output.
+    // The default preset widths are 1/3, 1/2 and 2/3 of the output.
+    proportion 0.5
+    proportion 0.66
+    proportion 0.33
+
+    // Fixed sets the width in logical pixels exactly.
+    // fixed 1920
+  }
+
+  // You can also customize the heights that "switch-preset-window-height" (Mod+Shift+R) toggles between.
+  preset-window-heights {
+    proportion 0.5
+    proportion 1.0
+  }
+
+  // Default width of the new windows.
+  default-column-width { proportion 0.5; }
+
+  // By default focus ring and border are rendered as a solid background rectangle
+  // behind windows. That is, they will show up through semitransparent windows.
+  // This is because windows using client-side decorations can have an arbitrary shape.
+  //
+  // If you don't like that, you should uncomment `prefer-no-csd` below.
+  // Niri will draw focus ring and border *around* windows that agree to omit their
+  // client-side decorations.
+  //
+  // Alternatively, you can override it with a window rule called
+  // `draw-border-with-background`.
+
+  // You can change how the focus ring looks.
+  focus-ring {
+    off
+    width 5
+    inactive-color "#3c3836"
+    active-gradient from="#d65d0e" to="#98971a" angle=135
+  }
+
+  // You can also add a border. It's similar to the focus ring, but always visible.
+  border {
+    // off
+    width 5
+    inactive-color "#3c3836"
+    active-gradient from="#d65d0e" to="#98971a" angle=135
+    urgent-color "#cc241d"
+  }
+
+  // You can enable drop shadows for windows.
+  shadow {
+    off
+  }
+}
+
+spawn-at-startup "swww-daemon"
+spawn-sh-at-startup "swww img ~/Pictures/wp.png"
+spawn-at-startup "xwayland-satellite"
+spawn-sh-at-startup "waybar -c ~/.config/waybar/config_niri.json"
+spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
+spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
+// Secret Service для Antigravity Tools (OAuth-токены в ключницу)
+spawn-at-startup "gnome-keyring-daemon" "--start" "--components=secrets"
+
+hotkey-overlay {
+  // Отключаем показ справки при старте
+  skip-at-startup
+}
+
+// No client-side decorations
+prefer-no-csd
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+// Animation settings.
+// The wiki explains how to configure individual animations:
+// https://yalter.github.io/niri/Configuration:-Animations
+animations {
+  // Uncomment to turn off all animations.
+  // off
+
+  // Slow down all animations by this factor. Values below 1 speed them up instead.
+  // slowdown 3.0
+
+  workspace-switch {
+    spring damping-ratio=0.8 stiffness=1000 epsilon=0.0001
+  }
+
+  window-open {
+    duration-ms 150
+    curve "ease-out-quad"
+    // curve "ease-out-expo"
+  }
+
+  window-close {
+    duration-ms 150
+    curve "ease-out-quad"
+  }
+
+  horizontal-view-movement {
+    spring damping-ratio=0.8 stiffness=800 epsilon=0.0001
+  }
+
+  window-movement {
+    spring damping-ratio=0.8 stiffness=800 epsilon=0.0001
+  }
+
+  window-resize {
+    spring damping-ratio=0.8 stiffness=800 epsilon=0.0001
+  }
+
+  config-notification-open-close {
+    spring damping-ratio=0.6 stiffness=1000 epsilon=0.001
+  }
+
+  exit-confirmation-open-close {
+    spring damping-ratio=0.6 stiffness=500 epsilon=0.01
+  }
+
+  screenshot-ui-open {
+    duration-ms 200
+    curve "ease-out-quad"
+  }
+
+  overview-open-close {
+    spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+  }
+
+  recent-windows-close {
+    spring damping-ratio=1.0 stiffness=800 epsilon=0.001
+  }
+
+}
+
+workspace "1"
+workspace "2"
+workspace "3"
+workspace "4"
+workspace "5"
+workspace "6"
+workspace "7"
+workspace "8"
+// workspace "9"
+
+// Window rules let you adjust behavior for individual windows.
+// Find more information on the wiki:
+// https://yalter.github.io/niri/Configuration:-Window-Rules
+
+// window-rule {
+//   match app-id="chromium|firefox|obsidian|vesktop|org.telegram.desktop|^blender$"
+//   open-maximized-to-edges true
+// }
+
+window-rule {
+  match app-id="obsidian"
+  open-on-workspace "3"
+}
+
+window-rule {
+  match app-id="org.telegram.desktop"
+  open-on-workspace "5"
+}
+
+window-rule {
+  match app-id="vesktop"
+  open-on-workspace "5"
+}
+
+// Убрать заголовки окон (белая полоска сверху)
+window-rule {
+  match app-id=".*"
+  draw-border-with-background false
+}
+
+window-rule {
+  match app-id="showmethekey-gtk"
+  open-floating true
+  open-focused false
+  default-floating-position x=990 y=28 relative-to="top-left"
+  min-width 900
+  min-height 170
+
+  border {
+    off
+  }
+}
+
+
+
+window-rule {
+  match app-id="^(mpv|imv|anki|showmethekey-gtk|Emulator|Android Emulator|blueman-manager)$"
+  open-floating true
+  // center-column true
+}
+
+// Work around WezTerm's initial configure bug
+// by setting an empty default-column-width.
+window-rule {
+  // This regular expression is intentionally made as specific as possible,
+  // since this is the default config, and we want no false positives.
+  // You can get away with just app-id="wezterm" if you want.
+  match app-id=r#"^org\.wezfurlong\.wezterm$"#
+  default-column-width {}
+}
+
+// Open the Firefox picture-in-picture player as floating by default.
+window-rule {
+  // This app-id regular expression will work for both:
+  // - host Firefox (app-id is "firefox")
+  // - Flatpak Firefox (app-id is "org.mozilla.firefox")
+  match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+  open-floating true
+}
+
+// Example: block out two password managers from screen capture.
+// (This example rule is commented out with a "/-" in front.)
+/-window-rule {
+  match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+  match app-id=r#"^org\.gnome\.World\.Secrets$"#
+
+  block-out-from "screen-capture"
+
+  // Use this instead if you want them visible on third-party screenshot tools.
+  // block-out-from "screencast"
+}
+
+// Example: enable rounded corners for all windows.
+// (This example rule is commented out with a "/-" in front.)
+/-window-rule {
+  geometry-corner-radius 12
+  clip-to-geometry true
+}
+
+
+binds {
+  // Mod-Shift-/, which is usually the same as Mod-?,
+  // shows a list of important hotkeys.
+  Mod+Shift+Slash { show-hotkey-overlay; }
+
+  // Suggested binds for running programs: terminal, app launcher, screen locker.
+  Mod+Shift+Return hotkey-overlay-title="Открыть терминал: alacritty" { spawn "alacritty"; }
+  Mod+D hotkey-overlay-title="Лаунчер приложений: fuzzel" { spawn "fuzzel"; }
+  Mod+N hotkey-overlay-title="Центр уведомлений" { spawn-sh "swaync-client -t"; }
+  Super+Alt+L hotkey-overlay-title="Блокировка экрана" { spawn "swaylock"; }
+
+  // Audio control (no hotkey overlay - these keys are usually on laptops only)
+  XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
+  XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
+  XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+  XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+
+  // Media keys mapping using playerctl.
+  XF86AudioPlay        allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+  XF86AudioStop        allow-when-locked=true { spawn-sh "playerctl stop"; }
+  XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
+  XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
+
+  // Brightness control
+  Mod+Shift+BracketRight allow-when-locked=true hotkey-overlay-title="Яркость +" { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
+  Mod+Shift+BracketLeft allow-when-locked=true hotkey-overlay-title="Яркость -" { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+  // XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
+  // XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+
+  // Open/close the Overview: a zoomed-out view of workspaces and windows.
+  Mod+O repeat=false hotkey-overlay-title="Обзор" { toggle-overview; }
+
+  // Close window
+  Mod+Q repeat=false hotkey-overlay-title="Закрыть окно" { close-window; }
+
+  // Change focus
+  Mod+Left  hotkey-overlay-title="Фокус влево" { focus-column-left; }
+  Mod+Down  hotkey-overlay-title="Фокус вниз" { focus-window-down; }
+  Mod+Up    hotkey-overlay-title="Фокус вверх" { focus-window-up; }
+  Mod+Right hotkey-overlay-title="Фокус вправо" { focus-column-right; }
+
+  // Move windows
+  Mod+Shift+Left  hotkey-overlay-title="Переместить влево" { move-column-left; }
+  Mod+Shift+Down  hotkey-overlay-title="Переместить вниз" { move-window-down; }
+  Mod+Shift+Up    hotkey-overlay-title="Переместить вверх" { move-window-up; }
+  Mod+Shift+Right hotkey-overlay-title="Переместить вправо" { move-column-right; }
+
+  // Alternative commands that move across workspaces when reaching
+  // the first or last window in a column.
+  // Mod+J     { focus-window-or-workspace-down; }
+  // Mod+K     { focus-window-or-workspace-up; }
+  // Mod+Ctrl+J     { move-window-down-or-to-workspace-down; }
+  // Mod+Ctrl+K     { move-window-up-or-to-workspace-up; }
+
+  Mod+Home hotkey-overlay-title="Первая колонка" { focus-column-first; }
+  Mod+End  hotkey-overlay-title="Последняя колонка" { focus-column-last; }
+  Mod+Ctrl+Home hotkey-overlay-title="Колонку в начало" { move-column-to-first; }
+  Mod+Ctrl+End  hotkey-overlay-title="Колонку в конец" { move-column-to-last; }
+
+  Mod+Ctrl+Left  hotkey-overlay-title="Монитор слева" { focus-monitor-left; }
+  Mod+Ctrl+Down  hotkey-overlay-title="Монитор снизу" { focus-monitor-down; }
+  Mod+Ctrl+Up    hotkey-overlay-title="Монитор сверху" { focus-monitor-up; }
+  Mod+Ctrl+Right hotkey-overlay-title="Монитор справа" { focus-monitor-right; }
+
+  Mod+Shift+Ctrl+Left  hotkey-overlay-title="На монитор слева" { move-column-to-monitor-left; }
+  Mod+Shift+Ctrl+Down  hotkey-overlay-title="На монитор снизу" { move-column-to-monitor-down; }
+  Mod+Shift+Ctrl+Up    hotkey-overlay-title="На монитор сверху" { move-column-to-monitor-up; }
+  Mod+Shift+Ctrl+Right hotkey-overlay-title="На монитор справа" { move-column-to-monitor-right; }
+  Mod+Shift+Ctrl+H     hotkey-overlay-title="На монитор слева" { move-column-to-monitor-left; }
+  Mod+Shift+Ctrl+J     hotkey-overlay-title="На монитор снизу" { move-column-to-monitor-down; }
+  Mod+Shift+Ctrl+K     hotkey-overlay-title="На монитор сверху" { move-column-to-monitor-up; }
+  Mod+Shift+Ctrl+L     hotkey-overlay-title="На монитор справа" { move-column-to-monitor-right; }
+
+  // Alternatively, there are commands to move just a single window:
+  // Mod+Shift+Ctrl+Left  { move-window-to-monitor-left; }
+  // ...
+
+  // And you can also move a whole workspace to another monitor:
+  // Mod+Shift+Ctrl+Left  { move-workspace-to-monitor-left; }
+  // ...
+
+  // Alternatively, there are commands to move just a single window:
+  // Mod+Ctrl+Page_Down { move-window-to-workspace-down; }
+  // ...
+
+  Mod+Shift+Page_Down hotkey-overlay-title="Рабочее место вниз" { move-workspace-down; }
+  Mod+Shift+Page_Up   hotkey-overlay-title="Рабочее место вверх" { move-workspace-up; }
+  Mod+Shift+U         hotkey-overlay-title="Рабочее место вниз" { move-workspace-down; }
+  Mod+Shift+I         hotkey-overlay-title="Рабочее место вверх" { move-workspace-up; }
+
+  // You can bind mouse wheel scroll ticks using the following syntax.
+  // These binds will change direction based on the natural-scroll setting.
+  //
+  // To avoid scrolling through workspaces really fast, you can use
+  // the cooldown-ms property. The bind will be rate-limited to this value.
+  // You can set a cooldown on any bind, but it's most useful for the wheel.
+  Mod+WheelScrollDown      cooldown-ms=150 hotkey-overlay-title="Рабочее место вниз" { focus-workspace-down; }
+  Mod+WheelScrollUp        cooldown-ms=150 hotkey-overlay-title="Рабочее место вверх" { focus-workspace-up; }
+  Mod+Ctrl+WheelScrollDown cooldown-ms=150 hotkey-overlay-title="Колонку на рабочее место вниз" { move-column-to-workspace-down; }
+  Mod+Ctrl+WheelScrollUp   cooldown-ms=150 hotkey-overlay-title="Колонку на рабочее место вверх" { move-column-to-workspace-up; }
+
+  Mod+WheelScrollRight      hotkey-overlay-title="Фокус вправо" { focus-column-right; }
+  Mod+WheelScrollLeft       hotkey-overlay-title="Фокус влево" { focus-column-left; }
+  Mod+Ctrl+WheelScrollRight hotkey-overlay-title="Переместить колонку вправо" { move-column-right; }
+  Mod+Ctrl+WheelScrollLeft  hotkey-overlay-title="Переместить колонку влево" { move-column-left; }
+
+  // Usually scrolling up and down with Shift in applications results in
+  // horizontal scrolling; these binds replicate that.
+  Mod+Shift+WheelScrollDown      hotkey-overlay-title="Фокус вправо" { focus-column-right; }
+  Mod+Shift+WheelScrollUp        hotkey-overlay-title="Фокус влево" { focus-column-left; }
+  Mod+Ctrl+Shift+WheelScrollDown hotkey-overlay-title="Переместить колонку вправо" { move-column-right; }
+  Mod+Ctrl+Shift+WheelScrollUp   hotkey-overlay-title="Переместить колонку влево" { move-column-left; }
+
+  // Similarly, you can bind touchpad scroll "ticks".
+  // Touchpad scrolling is continuous, so for these binds it is split into
+  // discrete intervals.
+  // These binds are also affected by touchpad's natural-scroll, so these
+  // example binds are "inverted", since we have natural-scroll enabled for
+  // touchpads by default.
+  // Mod+TouchpadScrollDown { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02+"; }
+  // Mod+TouchpadScrollUp   { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02-"; }
+
+  // You can refer to workspaces by index. However, keep in mind that
+  // niri is a dynamic workspace system, so these commands are kind of
+  // "best effort". Trying to refer to a workspace index bigger than
+  // the current workspace count will instead refer to the bottommost
+  // (empty) workspace.
+  //
+  // For example, with 2 workspaces + 1 empty, indices 3, 4, 5 and so on
+  // will all refer to the 3rd workspace.
+  Mod+1 { focus-workspace 1; }
+  Mod+2 { focus-workspace 2; }
+  Mod+3 { focus-workspace 3; }
+  Mod+4 { focus-workspace 4; }
+  Mod+5 { focus-workspace 5; }
+  Mod+6 { focus-workspace 6; }
+  Mod+7 { focus-workspace 7; }
+  Mod+8 { focus-workspace 8; }
+  Mod+9 { focus-workspace 9; }
+  Mod+Shift+1 { move-column-to-workspace 1; }
+  Mod+Shift+2 { move-column-to-workspace 2; }
+  Mod+Shift+3 { move-column-to-workspace 3; }
+  Mod+Shift+4 { move-column-to-workspace 4; }
+  Mod+Shift+5 { move-column-to-workspace 5; }
+  Mod+Shift+6 { move-column-to-workspace 6; }
+  Mod+Shift+7 { move-column-to-workspace 7; }
+  Mod+Shift+8 { move-column-to-workspace 8; }
+  Mod+Shift+9 { move-column-to-workspace 9; }
+
+  // Alternatively, there are commands to move just a single window:
+  // Mod+Ctrl+1 { move-window-to-workspace 1; }
+
+  // Switches focus between the current and the previous workspace.
+  // Mod+Tab { focus-workspace-previous; }
+
+  // The following binds move the focused window in and out of a column.
+  // If the window is alone, they will consume it into the nearby column to the side.
+  // If the window is already in a column, they will expel it out.
+  Mod+BracketLeft  hotkey-overlay-title="Поглотить слева" { consume-or-expel-window-left; }
+  Mod+BracketRight hotkey-overlay-title="Поглотить справа" { consume-or-expel-window-right; }
+
+  // Consume one window from the right to the bottom of the focused column.
+  Mod+Comma  hotkey-overlay-title="Поглотить окно" { consume-window-into-column; }
+  // Expel the bottom window from the focused column to the right.
+  Mod+Period hotkey-overlay-title="Вытолкнуть окно" { expel-window-from-column; }
+
+  Mod+R hotkey-overlay-title="Ширина колонки" { switch-preset-column-width; }
+  // Cycling through the presets in reverse order is also possible.
+  // Mod+R { switch-preset-column-width-back; }
+  Mod+Shift+R hotkey-overlay-title="Высота окна" { switch-preset-window-height; }
+  Mod+Ctrl+R hotkey-overlay-title="Сброс высоты" { reset-window-height; }
+  Mod+F hotkey-overlay-title="Развернуть колонку" { maximize-column; }
+  Mod+Shift+F hotkey-overlay-title="Полноэкранный" { fullscreen-window; }
+  Mod+M hotkey-overlay-title="Развернуть к краям" { maximize-window-to-edges; }
+
+  // Expand the focused column to space not taken up by other fully visible columns.
+  // Makes the column "fill the rest of the space".
+  Mod+Ctrl+F hotkey-overlay-title="Расширить колонку" { expand-column-to-available-width; }
+
+  Mod+C hotkey-overlay-title="Центрировать колонку" { center-column; }
+
+  // Center all fully visible columns on screen.
+  Mod+Ctrl+C hotkey-overlay-title="Центрировать видимое" { center-visible-columns; }
+
+  // Finer width adjustments.
+  // This command can also:
+  // * set width in pixels: "1000"
+  // * adjust width in pixels: "-5" or "+5"
+  // * set width as a percentage of screen width: "25%"
+  // * adjust width as a percentage of screen width: "-10%" or "+10%"
+  // Pixel sizes use logical, or scaled, pixels. I.e. on an output with scale 2.0,
+  // set-column-width "100" will make the column occupy 200 physical screen pixels.
+  Mod+Minus hotkey-overlay-title="Уменьшить ширину" { set-column-width "-5%"; }
+  Mod+Equal hotkey-overlay-title="Увеличить ширину" { set-column-width "+5%"; }
+
+  // Finer height adjustments when in column with other windows.
+  Mod+Shift+Minus hotkey-overlay-title="Уменьшить высоту" { set-window-height "-5%"; }
+  Mod+Shift+Equal hotkey-overlay-title="Увеличить высоту" { set-window-height "+5%"; }
+
+  // Move the focused window between the floating and the tiling layout.
+  Mod+V       hotkey-overlay-title="Плавающее/тайл" { toggle-window-floating; }
+  Mod+Shift+V hotkey-overlay-title="Фокус плавающий/тайл" { switch-focus-between-floating-and-tiling; }
+
+  // Toggle tabbed column display mode.
+  // Windows in this column will appear as vertical tabs,
+  // rather than stacked on top of each other.
+  Mod+W hotkey-overlay-title="Режим вкладок" { toggle-column-tabbed-display; }
+
+  // Actions to switch layouts.
+  // Note: if you uncomment these, make sure you do NOT have
+  // a matching layout switch hotkey configured in xkb options above.
+  // Having both at once on the same hotkey will break the switching,
+  // since it will switch twice upon pressing the hotkey (once by xkb, once by niri).
+  // Mod+Space       { switch-layout "next"; }
+  // Mod+Shift+Space { switch-layout "prev"; }
+
+  Print hotkey-overlay-title="Скриншот" { screenshot; }
+  Ctrl+Print hotkey-overlay-title="Скриншот экрана" { screenshot-screen; }
+  Alt+Print hotkey-overlay-title="Скриншот окна" { screenshot-window; }
+
+  // Applications such as remote-desktop clients and software KVM switches may
+  // request that niri stops processing the keyboard shortcuts defined here
+  // so they may, for example, forward the key presses as-is to a remote machine.
+  // It's a good idea to bind an escape hatch to toggle the inhibitor,
+  // so a buggy application can't hold your session hostage.
+  //
+  // The allow-inhibiting=false property can be applied to other binds as well,
+  // which ensures niri always processes them, even when an inhibitor is active.
+  Mod+Escape allow-inhibiting=false hotkey-overlay-title="Блокировка клавиш" { toggle-keyboard-shortcuts-inhibit; }
+
+  // The quit action will show a confirmation dialog to avoid accidental exits.
+  Mod+Shift+E hotkey-overlay-title="Выйти из niri" { quit; }
+
+  // Powers off the monitors. To turn them back on, do any input like
+  // moving the mouse or pressing any other key.
+  Mod+Shift+P hotkey-overlay-title="Выключить мониторы" { power-off-monitors; }
+}
