@@ -1,0 +1,13 @@
+[colors.primary]
+background = "#282828"
+foreground = "#d5c4a1"
+
+[font]
+size = 14.0
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
+
+[window]
+opacity = 1.0

@@ -8,6 +8,9 @@
   раскладка `us,ru`, бинды, правила окон, анимации, автозапуск
 - `waybar/config_niri.json`, `waybar/style.css` — панель Waybar
 - `waybar/weather-openmeteo.py` — модуль погоды через Open-Meteo
+- `alacritty/alacritty.toml` — настройки терминала
+- `fuzzel/fuzzel.ini` — настройки лаунчера
+- `swaync/config.json`, `swaync/style.css` — центр уведомлений
 
 ## Требования
 
@@ -27,6 +30,11 @@ ln -sf ~/dotfiles/niri/config.kdl ~/.config/niri/config.kdl
 ln -sf ~/dotfiles/waybar/config_niri.json ~/.config/waybar/config_niri.json
 ln -sf ~/dotfiles/waybar/style.css ~/.config/waybar/style.css
 ln -sf ~/dotfiles/waybar/weather-openmeteo.py ~/.config/waybar/weather-openmeteo.py
+mkdir -p ~/.config/alacritty ~/.config/fuzzel ~/.config/swaync
+ln -sf ~/dotfiles/alacritty/alacritty.toml ~/.config/alacritty/alacritty.toml
+ln -sf ~/dotfiles/fuzzel/fuzzel.ini ~/.config/fuzzel/fuzzel.ini
+ln -sf ~/dotfiles/swaync/config.json ~/.config/swaync/config.json
+ln -sf ~/dotfiles/swaync/style.css ~/.config/swaync/style.css
 niri validate
 ```
 
