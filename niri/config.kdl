@@ -121,7 +121,7 @@ layout {
 
 spawn-at-startup "swww-daemon"
 spawn-sh-at-startup "[ -f ~/Pictures/wp.png ] && swww img ~/Pictures/wp.png || true"
-spawn-at-startup "xwayland-satellite"
+// Xwayland интегрирован в niri 25.08+ (xwayland-satellite запускается сам на :1)
 spawn-sh-at-startup "waybar -c ~/.config/waybar/config_niri.json"
 spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
 spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
@@ -133,6 +133,7 @@ hotkey-overlay {
   skip-at-startup
 }
 
+prefer-no-csd
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 // Animation settings.
@@ -227,12 +228,6 @@ window-rule {
 window-rule {
   match app-id="vesktop"
   open-on-workspace "5"
-}
-
-// Убрать заголовки окон (белая полоска сверху)
-window-rule {
-  match app-id=".*"
-  draw-border-with-background false
 }
 
 window-rule {

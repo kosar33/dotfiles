@@ -20,6 +20,8 @@
 - Утилиты для автозапуска и биндов: `alacritty`, `swaylock`, `swaync`,
   `brightnessctl`, `playerctl`, `wireplumber`, `wl-clipboard`, `cliphist`,
   `swww`, `xwayland-satellite`, `gnome-keyring`
+- `xwayland-satellite` нужен только для X11-приложений: niri 25.08+ запускает
+  его сам, отдельный `spawn-at-startup`/systemd-юнит включать не нужно
 
 ## Установка
 

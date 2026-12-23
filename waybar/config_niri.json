@@ -6,7 +6,9 @@
     "modules-left": [
       "niri/workspaces"
     ],
-    "modules-center": [],
+    "modules-center": [
+      "niri/window"
+    ],
     "modules-right": [
       "niri/language",
       "custom/weather",
@@ -94,6 +96,9 @@
     "tray": {
       "icon-size": 14,
       "spacing": 1
+    },
+    "niri/window": {
+      "format": "{title}"
     }
   }
 ]
